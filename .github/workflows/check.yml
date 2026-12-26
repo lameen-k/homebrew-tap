@@ -1,0 +1,34 @@
+# Installs, opens and removes the app on a clean Mac.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Use the casks of this commit
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/lameen-k"
+          cp -R "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/lameen-k/homebrew-tap"
+      - run: brew style lameen-k/tap
+      - run: brew audit --cask --online lameen-k/tap/screen-mapper
+      - run: brew install --cask lameen-k/tap/screen-mapper
+      - name: It is what Apple checked, and it starts
+        run: |
+          spctl -a -vv -t exec "/Applications/Screen Mapper.app"
+          open -a "Screen Mapper"
+          curl -sSf --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:4747/api/status
+      - name: Removing it leaves the maps
+        run: |
+          brew uninstall --cask screen-mapper
+          test ! -e "/Applications/Screen Mapper.app"
+          test -d "$HOME/Library/Application Support/screen-mapper"
