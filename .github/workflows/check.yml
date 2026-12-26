@@ -20,7 +20,9 @@ jobs:
       - name: It is what Apple checked, and it starts
         run: |
           spctl -a -vv -t exec "/Applications/Screen Mapper.app"
-          open -a "Screen Mapper"
+          # Nobody is here to answer "downloaded from the internet, open it?".
+          xattr -dr com.apple.quarantine "/Applications/Screen Mapper.app"
+          open "/Applications/Screen Mapper.app"
           curl -sSf --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:4747/api/status
       - name: Removing it leaves the maps
         run: |
