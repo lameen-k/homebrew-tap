@@ -15,12 +15,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Use the casks of this commit
-        run: |
-          mkdir -p "$(brew --repository)/Library/Taps/lameen-k"
-          cp -R "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/lameen-k/homebrew-tap"
-      - run: brew style lameen-k/tap
-      - run: brew audit --cask --online lameen-k/tap/screen-mapper
+      # Exactly what the README says, with nothing prepared. On a pull request this is still the old cask.
       - run: brew install --cask lameen-k/tap/screen-mapper
       - name: It is what Apple checked, and it starts
         run: |
@@ -32,3 +27,9 @@ jobs:
           brew uninstall --cask screen-mapper
           test ! -e "/Applications/Screen Mapper.app"
           test -d "$HOME/Library/Application Support/screen-mapper"
+      - name: The cask of this commit is well written
+        run: |
+          rsync -a --delete "$GITHUB_WORKSPACE/" "$(brew --repository lameen-k/tap)/"
+          brew trust lameen-k/tap
+          brew style lameen-k/tap
+          brew audit --cask --online lameen-k/tap/screen-mapper

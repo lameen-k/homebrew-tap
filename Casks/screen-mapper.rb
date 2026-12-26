@@ -8,6 +8,7 @@ cask "screen-mapper" do
   homepage "https://github.com/lameen-k/screen-mapper"
 
   auto_updates true
+  depends_on :macos
 
   app "Screen Mapper.app"
 
