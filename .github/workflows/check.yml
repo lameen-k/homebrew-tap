@@ -30,6 +30,9 @@ jobs:
           test ! -e "/Applications/Screen Mapper.app"
           test -d "$HOME/Library/Application Support/screen-mapper"
       - name: The cask of this commit is well written
+        env:
+          # GitHub allows few requests without one.
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: |
           rsync -a --delete "$GITHUB_WORKSPACE/" "$(brew --repository lameen-k/tap)/"
           brew trust lameen-k/tap
