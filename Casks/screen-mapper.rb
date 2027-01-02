@@ -1,6 +1,6 @@
 cask "screen-mapper" do
-  version "0.1.0"
-  sha256 "f3ec5ed004447f74359ac711d28300045aa61a407e7b8f69413d7d0c634fd4fc"
+  version "0.2.0"
+  sha256 "4f4592d80f762c77f541ba4c2707480f1b09d5f782b67392c7dd5bb0f383965a"
 
   url "https://github.com/lameen-k/screen-mapper/releases/download/v#{version}/Screen-Mapper.dmg"
   name "Screen Mapper"
